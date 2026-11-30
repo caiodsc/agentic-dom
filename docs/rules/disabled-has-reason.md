@@ -23,7 +23,7 @@ An agent that meets a disabled button cannot tell what is missing. It retries, s
 <p id="email-hint">Email can't be changed after the account is created.</p>
 ```
 
-A text field is a `textarea`, an `input` with no `type`, a `type` React drops like `{null}`, or a type you type into, or a component whose name ends in `Input`, `Textarea` or `TextArea`.
+A text field is a `textarea`, an `input` with no `type`, a `type` React drops like `{null}`, or a type you type into, also one written as a number like `{0}`, or a component whose name ends in `Input`, `Textarea` or `TextArea`.
 
 `title` and `aria-description` do not count. A `title` shows only on hover, and browsers often show none on a disabled element. `aria-description` shows no text at all. Either way, an agent that reads the screen never sees the reason.
 
