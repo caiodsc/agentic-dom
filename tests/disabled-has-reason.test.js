@@ -69,6 +69,7 @@ ruleTester.run("disabled-has-reason", rule, {
     { code: `<button disabled>Pay</button>`, errors: [{ messageId: "noReason" }] },
     { code: `<SubmitButton disabled={!isValid || isSubmitting}>Pay</SubmitButton>`, errors: [{ messageId: "noReason" }] },
     { code: `<input type="submit" disabled={!ok} />`, errors: [{ messageId: "noReason" }] },
+    { name: "Input component typed as a submit button", code: `<Input type="submit" disabled={!ok} />`, errors: [{ messageId: "noReason" }] },
     { name: "input with no type", code: `<input disabled={!editable} />`, errors: [{ messageId: "noFieldReason" }] },
     { name: "input type React drops", code: `<input type={null} disabled />`, errors: [{ messageId: "noFieldReason" }] },
     { name: "input type React writes from a number", code: `<input type={0} disabled />`, errors: [{ messageId: "noFieldReason" }] },
