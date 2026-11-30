@@ -75,6 +75,7 @@ ruleTester.run("disabled-has-reason", rule, {
     { name: "email input", code: `<input type="email" value={email} disabled />`, errors: [{ messageId: "noFieldReason" }] },
     { name: "textarea", code: `<textarea disabled={sent} />`, errors: [{ messageId: "noFieldReason" }] },
     { name: "component named like a field", code: `<Input value={email} disabled />`, errors: [{ messageId: "noFieldReason" }] },
+    { name: "Textarea component ignores a type", code: `<Textarea type="checkbox" disabled={locked} />`, errors: [{ messageId: "noFieldReason" }] },
     { name: "member component named like a field", code: `<ui.Textarea disabled={locked} />`, errors: [{ messageId: "noFieldReason" }] },
     { name: "negated loading flag", code: `<button disabled={!isLoading}>Save</button>`, errors: [{ messageId: "noReason" }] },
     { name: "wait word in a negated name", code: `<button disabled={notLoading}>Save</button>`, errors: [{ messageId: "noReason" }] },

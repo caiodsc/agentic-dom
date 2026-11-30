@@ -29,8 +29,8 @@ A text field is a `textarea`, an `input` with no `type`, a `type` React drops li
 
 ## Not reported
 
-- Code the rule can't follow, like a spread (`{...props}`) on the element, even with attributes after it, or a field whose `type` is an expression.
-- A `select`, or a field whose `type` is checkbox, radio, file, range or color, also on a component like `<Input type="checkbox" />`.
+- Code the rule can't follow, like a spread (`{...props}`) on the element, even with attributes after it, or an input whose `type` is an expression.
+- A `select`, or an input whose `type` is checkbox, radio, file, range or color, also on a component like `<Input type="checkbox" />`. A `Textarea` component is a text field whatever its `type`.
 - A component mapped in settings to another kind, like `as: "none"`.
 - Disabled only while waiting on a request, when every name in the condition matches `transientPattern` and none is negated with `!` or a `not`/`no` prefix (`disabled={isLoading}`, `disabled={mutation.isPending}`). A const like `const disabled = isSaving || isLoading` is checked by what it is computed from.
 - `disabled={disabled}` when `disabled` is the component's prop, also when renamed while destructuring, or `disabled={props.disabled}`: the component passes its caller's choice through, so the caller explains.
