@@ -34,6 +34,12 @@ ruleTester.run("disabled-has-reason", rule, {
     { name: "spread before aria-describedby React drops", code: `<button {...props} disabled={!ok} aria-describedby={undefined}>Save</button>` },
     { name: "disabled field with a linked reason", code: `<Input value={email} disabled aria-describedby="email-hint" />` },
     { name: "checkbox input is not a text field", code: `<input type="checkbox" disabled={!editable} />` },
+    { name: "Input component with a checkbox type", code: `<Input type="checkbox" disabled={!editable} />` },
+    {
+      name: "field component mapped to another kind",
+      code: `<Input disabled={!editable} />`,
+      settings: { "agentic-dom": { components: { Input: { as: "none" } } } },
+    },
     { name: "input type written as an expression", code: `<input type={kind} disabled={!editable} />` },
     { name: "select is not a text field", code: `<select disabled={!editable} />` },
     { name: "field disabled only while saving", code: `<Input disabled={isSaving} />` },
