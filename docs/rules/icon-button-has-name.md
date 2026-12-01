@@ -35,7 +35,7 @@ A button counts as icon-only when every child is an icon or blank text, also ins
 </Tooltip>
 ```
 
-This is reported. A tooltip counts when it is a `Tooltip` or `Tooltip.Root` around the trigger, or around the trigger's parent with `asChild`, with a `TooltipContent`, `TooltipPopup`, `Tooltip.Content`, `Tooltip.Popup` or `Tooltip.Portal` that holds text or an expression. The rule does not see a name that a caller passes through the spread, so `<DeleteButton aria-label="Delete" />` still reports the button inside `DeleteButton`. Write the name on the button itself.
+This is reported. A tooltip counts when it is a `Tooltip` or `Tooltip.Root` around the trigger or around the trigger's parent, with a `TooltipContent`, `TooltipPopup`, `Tooltip.Content`, `Tooltip.Popup` or `Tooltip.Portal` that holds text or an expression. The rule does not see a name that a caller passes through the spread, so `<DeleteButton aria-label="Delete" />` still reports the button inside `DeleteButton`. Write the name on the button itself.
 
 When another button this rule reports sits in the same HTML element, with only components, fragments or conditions between them, the message says so. It says so too for a button inside a `.map` callback, written in the call or passed by its name, since its copies sit side by side. An agent cannot tell such buttons apart without clicking one, so they are the ones to name first. Only buttons in the same file count. Two buttons on opposite sides of one `a ? b : c` or `if`, or returned by different `return`s, are never on the page together, so they are not neighbors. This only picks between two messages for the same report, so the check stays simple: a button stored in a variable counts where it is written, and two conditions that exclude each other, like `open && …` and `!open && …`, still count as neighbors.
 
@@ -44,7 +44,6 @@ When another button this rule reports sits in the same HTML element, with only c
 - Code the rule can't follow, like a spread (`{...props}`) on the button outside a tooltip that shows text, even with attributes after it, a child written as any other expression (`{label}`, `{icon || <CloseIcon />}`), more than one `a ? b : c` whose branches mix icons and text, an icon inside another element (`<span><CloseIcon /></span>`), an icon passed as a prop (`<IconButton icon={<CloseIcon />} />`) or a button with no children.
 - An icon component from another source whose name does not match `iconPattern`, like a local `<Trash2 />` or one from `require("lucide-react")`.
 - An `aria-labelledby` id that no element has, or an element with no text. The rule checks that the button points at a name, not that the name exists or what it says.
-- A tooltip given as a prop, like `<Tooltip title="Delete">`. Some libraries copy it onto the button as its name.
 - Links that show only an icon.
 
 ## Options

@@ -26,6 +26,7 @@ ruleTester.run("error-prop-linked", rule, {
   invalid: [
     { code: `function Field({ error }) { return <div><input /><p>{error}</p></div>; }`, errors: [err] },
     { code: `function Field({ error }) { return <div><input />{error && <p>{error}</p>}</div>; }`, errors: [err] },
+    { name: "boolean error that renders other text outside an element", code: `function Field({ error }) { return <div><input />{error && "Required"}</div>; }`, errors: [err] },
     { code: `const Field = ({ errorMessage }) => <><textarea /><span>{errorMessage}</span></>;`, errors: [err] },
     { name: "error message read from an object", code: `function Field({ error }) { return <div><select /><p>{error.message}</p></div>; }`, errors: [err] },
     { name: "props object", code: `function Field(props) { return <div><input /><p>{props.error}</p></div>; }`, errors: [err] },
