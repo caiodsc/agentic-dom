@@ -44,4 +44,4 @@ A fixed `aria-label` does not count, like `aria-label="Email"` or `` aria-label=
 
 ## Options
 
-`labelProps` (default `["label"]`): prop names that hold the visible label.
+- `labelProps` (default `["label"]`): prop names that hold the visible label.
