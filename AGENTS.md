@@ -29,6 +29,7 @@ Focus exclusively on problems that make AI browser agents struggle to identify, 
 - A rule page's "Not reported" list is a decision. A pattern listed there stays skipped until that list changes first.
 - Code a rule can't follow goes in its page's one item for that code, as an example, not as its own item.
 - A rule change is worth a PR only when `scripts/compare-rule.js`, run on a real app, shows reports that change what an agent reads. A change that stops a wrong report is worth a PR too when a real browser shows the agent already reads that code right.
+- A review finding on a rule PR follows the same bar: fix it when `scripts/compare-rule.js` shows it on a real app, or when main handles that input right and the PR does not.
 - Avoid speculative heuristics and unnecessary abstractions.
 - A rule passes only the fixes its page lists, the ones an agent reads reliably, and reports weaker ways to say the same thing, even when that adds warnings.
 - A report must lead to a fix that gives the agent something the DOM lacked or got wrong. Visible text already names an element, so no rule asks for an `aria-label` that only repeats it.
