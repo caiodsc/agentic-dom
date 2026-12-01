@@ -28,7 +28,7 @@ A collapsed panel with `max-h-0` hides its content from the eye only. The button
 </div>
 ```
 
-The `hidden` attribute also passes. The `invisible` or `hidden` class passes only in the same class string as the collapse class. The rule reads the class value through ternaries, `&&`, template literals, string concatenation and class helpers like `clsx`, `cn` or `twMerge`, including their arrays and objects.
+The `hidden` attribute also passes. The `invisible` or `hidden` class passes only in the same class string as the collapse class. A `hidden` class that a variant like `md:block` shows again does not pass. The rule reads the class value through ternaries, `&&`, template literals, string concatenation and class helpers like `clsx`, `cn` or `twMerge`, including their arrays and objects.
 
 ## Not reported
 
@@ -38,6 +38,7 @@ The `hidden` attribute also passes. The `invisible` or `hidden` class passes onl
 - An `inert` or `hidden` with any condition, even the opposite one, like `inert={open}` on a panel that collapses when `!open`. The rule does not check which state it follows.
 - A class that collapses only at some screen sizes, like `md:max-h-0`.
 - A child with the `visible` class inside a collapsed element that has `invisible`, even though that child shows again.
+- An `invisible` class that a variant like `md:visible` shows again, next to the collapse class.
 - Content hidden another way, like `opacity-0` alone.
 
 ## Options
