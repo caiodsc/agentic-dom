@@ -11,6 +11,7 @@ ruleTester.run("collapsed-content-inert", rule, {
     { name: "invisible next to the collapse class", code: `<div className={c ? "max-h-0 invisible" : "max-h-96"}>{children}</div>` },
     { name: "hidden class next to the collapse class", code: `<div className={c ? "max-h-0 hidden" : "max-h-96"}>{children}</div>` },
     { name: "invisible class a variant shows again", code: `<div className={c ? "max-h-0 invisible md:visible" : "max-h-96"}>{children}</div>` },
+    { name: "hidden class next to a display class it overrides", code: `<div className={c ? "max-h-0 hidden block" : "max-h-96"}>{children}</div>` },
     { name: "spread may set inert", code: `<div {...props} className={c ? "h-0" : ""}>{children}</div>` },
     { name: "component, which may not pass inert on", code: `<Panel className={c ? "h-0" : ""}>{children}</Panel>` },
     { name: "member element", code: `<motion.div className={c ? "h-0" : ""}>{children}</motion.div>` },
@@ -38,6 +39,8 @@ ruleTester.run("collapsed-content-inert", rule, {
     { name: "hidden class a variant shows again", code: `<div className={c ? "max-h-0 hidden md:block" : "max-h-96"}>{children}</div>`, errors: reported() },
     { name: "hidden class an important variant shows again", code: `<div className={c ? "max-h-0 hidden md:block!" : "max-h-96"}>{children}</div>`, errors: reported() },
     { name: "hidden class a v3 important variant shows again", code: `<div className={c ? "max-h-0 hidden md:!block" : "max-h-96"}>{children}</div>`, errors: reported() },
+    { name: "hidden class an important display class shows again", code: `<div className={c ? "max-h-0 hidden block!" : "max-h-96"}>{children}</div>`, errors: reported() },
+    { name: "hidden class a v3 important display class shows again", code: `<div className={c ? "max-h-0 hidden !block" : "max-h-96"}>{children}</div>`, errors: reported() },
     {
       code: `<div className={isCollapsed ? "max-h-0 opacity-0" : "max-h-none"}>{children}</div>`,
       errors: reported(),
