@@ -41,6 +41,8 @@ ruleTester.run("empty-button-has-name", rule, {
     { name: "fragment with empty elements", code: `<button><><span className="knob" /></></button>`, errors: [{ messageId: "noName" }] },
     { name: "inside another element", code: `<div><button><span className="knob" /></button></div>`, errors: [{ messageId: "noName" }] },
     { name: "title on the inner element", code: `<button><span title="Delete" /></button>`, errors: [{ messageId: "noName" }] },
+    { name: "button with only blank children", code: `<button>{null}</button>`, errors: [{ messageId: "noName" }] },
+    { name: "inside a label that holds only a blank element", code: `<label><span /><button /></label>`, errors: [{ messageId: "noName" }] },
     { name: "inside an empty label", code: `<label><button><span className="knob" /></button></label>`, errors: [{ messageId: "noName" }] },
     { name: "shown on a condition", code: `<div>{open && <button><span className="knob" /></button>}</div>`, errors: [{ messageId: "noName" }] },
     { name: "whitespace in an expression", code: `<button>{" "}<span className="knob" /></button>`, errors: [{ messageId: "noName" }] },

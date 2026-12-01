@@ -23,6 +23,11 @@ ruleTester.run("label-in-name", rule, {
   ],
   invalid: [
     {
+      name: "text hidden with CSS counts as shown",
+      code: `<button aria-label="Close"><XIcon /><span className="sr-only">Dismiss</span></button>`,
+      errors: [{ messageId: "missingText", data: { kind: "button", text: "Dismiss", label: "Close" } }],
+    },
+    {
       code: `<button aria-label="Close">Cancel</button>`,
       errors: [{ messageId: "missingText", data: { kind: "button", text: "Cancel", label: "Close" } }],
     },

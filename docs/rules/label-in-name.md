@@ -22,7 +22,7 @@ An `aria-label` replaces the text as the name. An agent that reads "Cancel" on t
 </button>
 ```
 
-Dropping the `aria-label` also works, since the text becomes the name. The match ignores case, spaces and punctuation and also finds the text inside a longer word, so `aria-label="save, then close"` passes for `Save!` and `aria-label="Learn about order statuses"` passes for `Status`.
+Dropping the `aria-label` also works, since the text becomes the name. The match ignores case, spaces and punctuation and also finds the text inside a longer word, so `aria-label="save, then close"` passes for `Save!` and `aria-label="Learn about order statuses"` passes for `Status`. Text hidden from the screen with CSS, like a visually hidden span, counts as shown, so the rule reports an `aria-label` that leaves it out.
 
 ## Not reported
 
@@ -30,4 +30,3 @@ Dropping the `aria-label` also works, since the text becomes the name. The match
 - An element named by `aria-labelledby`, which wins over `aria-label`.
 - Text with no letters or digits, like `×`, or only icons.
 - An `<input>` button, whose text comes from `value`.
-- Text hidden from the screen with CSS, like a visually hidden span. The rule counts it as shown.

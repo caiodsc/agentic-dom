@@ -39,7 +39,7 @@ function EmailField({ error }) {
 
 - Code the rule can't follow, like a spread (`{...rest}`) on any control, even with attributes after it, an error read with brackets (`props["error"]`), an error handed to another component (`<FieldError error={error} />`) or a control rendered by another component (`<Input />`).
 - A component where any control has `aria-describedby`. One linked control is enough, since the others may be a search box or a part of the same field.
-- A boolean error that renders other text, like `{error && <p>Required</p>}`.
+- A boolean error that renders other text inside an element, like `{error && <p>Required</p>}`.
 - An `aria-describedby` id that matches no element. The rule does not check ids.
 
 ## Options
