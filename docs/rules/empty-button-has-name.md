@@ -39,7 +39,3 @@ When another button this rule reports sits in the same HTML element, with only c
 - Any other element inside the button, like an `<img>`, whose `alt` names the button, or an `<svg>`, which `icon-button-has-name` checks.
 - An `aria-labelledby` id that no element has, or an element with no text. The rule checks that the button points at a name, not that the name exists or what it says.
 - Links that show no text.
-
-## Options
-
-None.

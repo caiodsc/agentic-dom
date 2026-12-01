@@ -31,7 +31,3 @@ Dropping the `aria-label` also works, since the text becomes the name. The match
 - Text with no letters or digits, like `×`, or only icons.
 - An `<input>` button, whose text comes from `value`.
 - Text hidden from the screen with CSS, like a visually hidden span. The rule counts it as shown.
-
-## Options
-
-None.
