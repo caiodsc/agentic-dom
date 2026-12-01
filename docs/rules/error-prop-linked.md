@@ -1,6 +1,6 @@
 # error-prop-linked
 
-Flags a component that shows its error prop as text while none of its controls points at it.
+Flags a component that shows its `error` prop as text while none of its controls points at it.
 
 ## Why
 
