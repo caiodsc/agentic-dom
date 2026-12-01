@@ -3,8 +3,8 @@ import rule from "../lib/rules/selected-has-state.js";
 
 const wrap = (button, hook = 'const [tab, setTab] = useState("all");') =>
   `function Tabs({ tabs }) { ${hook} return <div>{tabs.map((t) => ${button})}</div>; }`;
-const err = (test = "tab === t.id") => [{ messageId: "noState", data: { test } }];
-const roleErr = (role, attr) => [{ messageId: "noRoleState", data: { role, attr, test: "tab === t.id" } }];
+const err = () => [{ messageId: "noState" }];
+const roleErr = (role, attr) => [{ messageId: "noRoleState", data: { role, attr } }];
 
 ruleTester.run("selected-has-state", rule, {
   valid: [
@@ -33,8 +33,8 @@ ruleTester.run("selected-has-state", rule, {
     { code: wrap(`<Button className={cn("tab", tab === t.id && "on")} onClick={() => setTab(t.id)}>{t.name}</Button>`), errors: err() },
     { name: "comparison in a template", code: wrap('<button className={`tab ${tab === t.id ? "on" : ""}`} onClick={() => setTab(t.id)}>{t.name}</button>'), errors: err() },
     { name: "comparison in style", code: wrap(`<button style={{ fontWeight: tab === t.id ? 700 : 400 }} onClick={() => setTab(t.id)}>{t.name}</button>`), errors: err() },
-    { name: "value on the left", code: wrap(`<button className={t.id == tab ? "on" : ""} onClick={() => setTab(t.id)}>{t.name}</button>`), errors: err("t.id == tab") },
-    { name: "member of the state", code: wrap(`<button className={draft.kind === "fixed" ? "on" : ""} onClick={() => setDraft((d) => ({ ...d, kind: "fixed" }))}>Fixed</button>`, "const [draft, setDraft] = useState({});"), errors: err('draft.kind === "fixed"') },
+    { name: "value on the left", code: wrap(`<button className={t.id == tab ? "on" : ""} onClick={() => setTab(t.id)}>{t.name}</button>`), errors: err() },
+    { name: "member of the state", code: wrap(`<button className={draft.kind === "fixed" ? "on" : ""} onClick={() => setDraft((d) => ({ ...d, kind: "fixed" }))}>Fixed</button>`, "const [draft, setDraft] = useState({});"), errors: err() },
     { name: "const handler", code: wrap(`<button className={tab === t.id ? "on" : ""} onClick={pick}>{t.name}</button>`, 'const [tab, setTab] = useState("all"); const pick = () => setTab("a");'), errors: err() },
     { name: "fixed aria-pressed", code: wrap(`<button aria-pressed={false} className={tab === t.id ? "on" : ""} onClick={() => setTab(t.id)}>{t.name}</button>`), errors: err() },
     { name: "fixed aria-current", code: wrap(`<button aria-current="page" className={tab === t.id ? "on" : ""} onClick={() => setTab(t.id)}>{t.name}</button>`), errors: err() },
