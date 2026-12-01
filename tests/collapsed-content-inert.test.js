@@ -36,6 +36,8 @@ ruleTester.run("collapsed-content-inert", rule, {
     { name: "invisible only on the open side", code: `<div className={c ? "h-0" : "invisible"}>{children}</div>`, errors: reported() },
     { name: "hidden class only on the open side", code: `<div className={c ? "h-0" : "hidden"}>{children}</div>`, errors: reported() },
     { name: "hidden class a variant shows again", code: `<div className={c ? "max-h-0 hidden md:block" : "max-h-96"}>{children}</div>`, errors: reported() },
+    { name: "hidden class an important variant shows again", code: `<div className={c ? "max-h-0 hidden md:block!" : "max-h-96"}>{children}</div>`, errors: reported() },
+    { name: "hidden class a v3 important variant shows again", code: `<div className={c ? "max-h-0 hidden md:!block" : "max-h-96"}>{children}</div>`, errors: reported() },
     {
       code: `<div className={isCollapsed ? "max-h-0 opacity-0" : "max-h-none"}>{children}</div>`,
       errors: reported(),

@@ -28,7 +28,7 @@ A collapsed panel with `max-h-0` hides its content from the eye only. The button
 </div>
 ```
 
-The `hidden` attribute also passes. The `invisible` or `hidden` class passes only in the same class string as the collapse class. A `hidden` class that a variant like `md:block` shows again does not pass. The rule reads the class value through ternaries, `&&`, template literals, string concatenation and class helpers like `clsx`, `cn` or `twMerge`, including their arrays and objects.
+The `hidden` attribute also passes. The `invisible` or `hidden` class passes only in the same class string as the collapse class. A `hidden` class that a variant like `md:block` shows again does not pass. Tailwind's important marker, like `md:!block` or `md:block!`, counts too. The rule reads the class value through ternaries, `&&`, template literals, string concatenation and class helpers like `clsx`, `cn` or `twMerge`, including their arrays and objects.
 
 ## Not reported
 
