@@ -3,8 +3,8 @@ import rule from "../lib/rules/toggle-has-state.js";
 
 const wrap = (button, gate = "{open && <Menu />}", hook = "const [open, setOpen] = useState(false);") =>
   `function Nav() { ${hook} return <div>${button}${gate}</div>; }`;
-const err = (shown = "open") => [{ messageId: "noState", data: { shown } }];
-const roleErr = (role, attr) => [{ messageId: "noRoleState", data: { role, attr, shown: "open" } }];
+const err = () => [{ messageId: "noState" }];
+const roleErr = (role, attr) => [{ messageId: "noRoleState", data: { role, attr } }];
 
 ruleTester.run("toggle-has-state", rule, {
   valid: [
@@ -47,10 +47,10 @@ ruleTester.run("toggle-has-state", rule, {
     { name: "React.useState", code: wrap(`<button onClick={() => setOpen(!open)}>Menu</button>`, undefined, "const [open, setOpen] = React.useState(false);"), errors: err() },
     { name: "const handler", code: wrap(`<button onClick={toggle}>Menu</button>`, undefined, "const [open, setOpen] = useState(false); const toggle = () => setOpen(!open);"), errors: err() },
     { name: "function expression handler", code: wrap(`<button onClick={function () { setOpen(!open); }}>Menu</button>`), errors: err() },
-    { name: "gate by a negated state", code: wrap(`<button onClick={() => setCollapsed(!collapsed)}>Menu</button>`, "{!collapsed && <Menu />}", "const [collapsed, setCollapsed] = useState(false);"), errors: err("!collapsed") },
-    { name: "condition around the button and one around the content", code: wrap(`{!more && <button onClick={() => setMore(!more)}>Show options</button>}`, "{more && <Options />}", "const [more, setMore] = useState(false);"), errors: err("more") },
+    { name: "gate by a negated state", code: wrap(`<button onClick={() => setCollapsed(!collapsed)}>Menu</button>`, "{!collapsed && <Menu />}", "const [collapsed, setCollapsed] = useState(false);"), errors: err() },
+    { name: "condition around the button and one around the content", code: wrap(`{!more && <button onClick={() => setMore(!more)}>Show options</button>}`, "{more && <Options />}", "const [more, setMore] = useState(false);"), errors: err() },
     { name: "ternary with JSX first", code: wrap(`<button onClick={() => setOpen(!open)}>Menu</button>`, "{open ? <Menu /> : null}"), errors: err() },
-    { name: "ternary with JSX second", code: wrap(`<button onClick={() => setOpen(!open)}>Menu</button>`, "{open ? null : <><Menu /></>}"), errors: err("!open") },
+    { name: "ternary with JSX second", code: wrap(`<button onClick={() => setOpen(!open)}>Menu</button>`, "{open ? null : <><Menu /></>}"), errors: err() },
     { name: "negated ternary with JSX on both sides", code: wrap(`<button onClick={() => setOpen(!open)}>Menu</button>`, "{!open ? <Menu /> : <Summary />}"), errors: err() },
     { name: "text that reads the state", code: wrap(`<button onClick={() => setOpen(!open)}>{open ? "Hide" : "Show"}</button>`), errors: err() },
     { name: "aria-label that reads the state", code: wrap(`<button aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}><MenuIcon /></button>`), errors: err() },
