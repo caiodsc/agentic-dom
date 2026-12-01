@@ -34,6 +34,6 @@ A checkbox is an `<input type="checkbox">`, an element with `role="checkbox"`, o
 
 ## Not reported
 
-- Code the rule can't follow, like a spread (`{...props}`) on the checkbox, even with attributes after it, or a label in another file that points at the checkbox's `id`.
+- Code the rule can't follow, like a spread (`{...props}`) on the checkbox, even with attributes after it.
 - A checkbox that is hidden, or inside an element that is hidden, with `hidden`, `aria-hidden="true"` or the `hidden` class.
 - A component mapped in settings to another kind, like `as: "none"`.
