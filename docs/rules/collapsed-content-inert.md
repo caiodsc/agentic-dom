@@ -28,7 +28,7 @@ A collapsed panel with `max-h-0` hides its content from the eye only. The button
 </div>
 ```
 
-The `hidden` attribute also passes. The `invisible` or `hidden` class passes only in the same class string as the collapse class. A `hidden` class that a variant like `md:block` or an important class like `block!` shows again does not pass. Tailwind's important marker counts in both forms, like `md:!block` or `md:block!`, and an important `hidden` gives way only to an important class. A variant for a pseudo-element or for the children, like `before:block`, `*:block` or `[&>*]:block`, styles another element, so it does not show the element again. An arbitrary variant styles another element when a space (`_`), `>`, `+`, `~` or `::` comes after its `&`. The rule reads the class value through ternaries, `&&`, template literals, string concatenation and class helpers like `clsx`, `cn` or `twMerge`, including their arrays and objects.
+The `hidden` attribute also passes. The `invisible` or `hidden` class passes only in the same class string as the collapse class. A `hidden` class that a variant like `md:block` or an important class like `block!` shows again does not pass. Tailwind's important marker counts in both forms, like `md:!block` or `md:block!`. The rule reads the class value through ternaries, `&&`, template literals, string concatenation and class helpers like `clsx`, `cn` or `twMerge`, including their arrays and objects.
 
 ## Not reported
 
