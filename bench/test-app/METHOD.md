@@ -8,8 +8,9 @@ A team admin screen lists members in a table. Each row ends with three icon butt
 
 `test-app/` is a small React app built with ready-made shadcn/ui components on Base UI. Its data lives in the page and resets on reload. No model has seen it before.
 
-- **after**: the app as it is in `test-app/src`. The lint gives 0 reports on it.
-- **before**: `after`, minus every attribute whose removal the lint reports. `node ablate.js` writes `test-app/patches/before.patch`. It removes 4 attributes: the names of the three row buttons and the label link of the Active checkbox. The lint gives 3 `icon-button-has-name` reports and 1 `checkbox-has-name` report on it.
+- **after**: the app as it is in `test-app/src`. The lint gave 0 reports on it when the runs were made.
+- **before**: `after`, minus every attribute whose removal the lint reports. `node ablate.js` writes `test-app/patches/before.patch`. It removes 4 attributes: the names of the three row buttons and the label link of the Active checkbox. The lint gave 3 `icon-button-has-name` reports and 1 `checkbox-has-name` report on it.
+- The lint now also checks disabled text fields, so it adds 1 `disabled-has-reason` report on the email field to each version. The field is the same in both.
 - `node parity.js` screenshots the start screen of both versions. They match pixel for pixel.
 
 ## Tasks
