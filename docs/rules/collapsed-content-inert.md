@@ -34,7 +34,7 @@ A collapsed panel with `max-h-0` hides its content from the eye only. The button
 
 - Code the rule can't follow, like a spread (`{...props}`) on the element, even with attributes after it, a class from a variable (`className={classes}`) or a collapse class after `||` (`c || "h-0"`).
 - A component, like `<Panel>` or `<motion.div>`, since the rule can't tell whether it passes `inert` on.
-- An element with no content, or only what React renders as nothing (`{null}`, `{false}`, a comment), or one that is always collapsed (`className="h-0"`).
+- An element with no content, or only what React renders as nothing (`{null}`, `{false}`, a comment), or one that is always collapsed (`className="h-0"`), even when another part adds a condition (`cn("h-0", c && "max-h-0")`).
 - An `inert` or `hidden` with any condition, even the opposite one, like `inert={open}` on a panel that collapses when `!open`. The rule does not check which state it follows.
 - A class that collapses only at some screen sizes, like `md:max-h-0`.
 - A child with the `visible` class inside a collapsed element that has `invisible`, even though that child shows again.

@@ -16,6 +16,7 @@ ruleTester.run("collapsed-content-inert", rule, {
     { name: "only things React renders as nothing inside", code: `<div className={c ? "h-0" : ""}>{/* later */}{null}{false}{""}{void 0}</div>` },
     { name: "object keys set to a fixed value", code: `<div className={clsx({ "h-0": true, "max-h-0": false })}>{children}</div>` },
     { name: "inert on the opposite condition", code: `<div className={open ? "h-96" : "h-0"} inert={open}>{children}</div>` },
+    { name: "always collapsed by one part of the list", code: `<div className={cn("h-0", c && "max-h-0")}>{children}</div>` },
     { name: "only whitespace inside", code: `<div className={c ? "h-0" : ""}>
     </div>` },
     { name: "always collapsed", code: `<div className="h-0 w-full">{children}</div>` },
@@ -48,6 +49,9 @@ ruleTester.run("collapsed-content-inert", rule, {
     { name: "a collapse class on both sides of nested ternaries", code: `<div className={c ? "h-0" : d ? "h-0" : ""}>{children}</div>`, errors: reported() },
     { name: "collapse inside another ternary", code: `<div className={a ? "flex" : b ? "h-0" : "block"}>{children}</div>`, errors: reported() },
     { name: "collapse after &&", code: `<div className={cn(a && (b ? "h-0" : ""))}>{children}</div>`, errors: reported() },
+    { name: "a class helper after &&", code: `<div className={open && cn("h-0")}>{children}</div>`, errors: reported() },
+    { name: "a fixed object key inside a ternary", code: `<div className={c ? clsx({ "h-0": true }) : ""}>{children}</div>`, errors: reported() },
+    { name: "a template inside a class helper", code: "<div className={c ? cn(`h-0 ${x}`) : \"\"}>{children}</div>", errors: reported() },
     { name: "an element inside", code: `<div className={c ? "h-0" : ""}><button>Approve</button></div>`, errors: reported() },
     { name: "a name inside, which can be a local named undefined", code: `<div className={c ? "h-0" : ""}>{undefined}</div>`, errors: reported() },
     { name: "a number inside is content", code: `<div className={c ? "h-0" : ""}>{0}</div>`, errors: reported() },
