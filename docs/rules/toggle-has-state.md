@@ -26,7 +26,7 @@ function Filters() {
 <button aria-expanded={open} onClick={() => setOpen(!open)}>Filters</button>
 ```
 
-A button counts as a toggle when its `onClick` calls a `useState` setter with `!x` or `(v) => !v`, written inline or in a const in the same component. The state must show or hide JSX: `x && <JSX>`, `!x && <JSX>` or `x ? <JSX> : …`. A condition around the button itself does not count, since it shows or hides the button and not its content.
+A button counts as a toggle when its `onClick` calls a `useState` setter with `!x` or `(v) => !v`, written inline or in a const in the same component. The state must show or hide JSX: `x && <JSX>`, `!x && <JSX>` or a ternary on `x` or `!x` with JSX on either side. A condition around the button itself does not count, since it shows or hides the button and not its content.
 
 `aria-pressed` also counts for an on/off button like "Bold" or "Edit". A fixed value, like `aria-expanded={false}`, does not count, since it cannot follow the state after a click. Nor does a value React drops, like `aria-expanded={undefined}`. A button with `role="switch"`, `role="checkbox"`, `role="radio"`, `role="menuitemradio"` or `role="menuitemcheckbox"` passes only with `aria-checked`, and one with `role="tab"` or `role="option"` only with `aria-selected`, since those roles say their state only through that attribute. Text that changes with the state, like `{open ? "Hide" : "Show"}`, does not count, since the agent has to guess the state from the words.
 

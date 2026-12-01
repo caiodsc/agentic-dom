@@ -16,6 +16,7 @@ ruleTester.run("error-prop-linked", rule, {
     { name: "boolean error that renders other text", code: `function Field({ error }) { return <div><input />{error && <p>Required</p>}</div>; }` },
     { name: "control rendered by another component", code: `function Field({ error }) { return <div><Input /><p>{error}</p></div>; }` },
     { name: "hidden control", code: `function Field({ error }) { return <div><input type="hidden" /><p>{error}</p></div>; }` },
+    { name: "button input", code: `function Field({ error }) { return <div><input type="submit" /><p>{error}</p></div>; }` },
     { name: "error used in a class name", code: `function Field({ error }) { return <input className={error ? "red" : ""} />; }` },
     { name: "not a component", code: `function field({ error }) { return <div><input /><p>{error}</p></div>; }` },
     { name: "component without the error prop", code: `function Field({ label }) { return <div><input /><p>{label}</p></div>; }` },

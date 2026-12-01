@@ -28,7 +28,7 @@ A collapsed panel with `max-h-0` hides its content from the eye only. The button
 </div>
 ```
 
-`hidden` also passes. `invisible` passes only in the same class string as the collapse class. The rule reads the class value through ternaries, `&&`, template literals, string concatenation and class helpers like `clsx`, `cn` or `twMerge`, including their arrays and objects.
+The `hidden` attribute also passes. `invisible` passes only in the same class string as the collapse class. The rule reads the class value through ternaries, `&&`, template literals, string concatenation and class helpers like `clsx`, `cn` or `twMerge`, including their arrays and objects.
 
 ## Not reported
 

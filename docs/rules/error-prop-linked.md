@@ -33,7 +33,7 @@ function EmailField({ error }) {
 }
 ```
 
-`aria-errormessage` does not count, since browsers expose it only while the control is also marked invalid. Error text inside `role="alert"` does not count either, since the alert is not tied to the field and an agent cannot tell which field it is about. The error counts as shown when the component renders it as a child, like `{error}` or `{error.message}`, also inside `{error && <p>{error}</p>}`. A control is an `<input>`, `<textarea>` or `<select>` that is not hidden, or an element with a control role like `combobox` or `textbox`.
+`aria-errormessage` does not count, since browsers expose it only while the control is also marked invalid. Error text inside `role="alert"` does not count either, since the alert is not tied to the field and an agent cannot tell which field it is about. The error counts as shown when the component renders it as a child, like `{error}` or `{error.message}`, also inside `{error && <p>{error}</p>}`. A control is an `<input>`, `<textarea>` or `<select>` that is not hidden or a button input like `type="submit"`, or an element with a control role like `combobox` or `textbox`.
 
 ## Not reported
 
