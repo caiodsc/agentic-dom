@@ -1,10 +1,10 @@
 # icon-button-has-name
 
-Flags a button or a link that shows only an icon and has no name.
+Flags a button, a link or a clickable element that shows only an icon and has no name.
 
 ## Why
 
-An agent reads a button by its name. A button that shows only an icon has none, so the agent sees an unnamed button and cannot tell whether it closes, deletes or edits. A name says what the button does. A link that shows only an icon has the same problem, so the agent cannot tell where it goes.
+An agent reads a button by its name. A button that shows only an icon has none, so the agent sees an unnamed button and cannot tell whether it closes, deletes or edits. A name says what the button does. A link that shows only an icon has the same problem, so the agent cannot tell where it goes. A `<div>` or `<span>` with a click handler is worse: the agent sees something it can click, with no name and not even the role of a button.
 
 ## Fails
 
@@ -19,6 +19,14 @@ An agent reads a button by its name. A button that shows only an icon has none, 
   <SettingsIcon />
 </a>
 ```
+
+```jsx
+<div onClick={remove} className="cursor-pointer">
+  <TrashIcon />
+</div>
+```
+
+A clickable element is a `<div>` or `<span>` with `onClick` and no `role`. Its message asks for a `<button>` with `aria-label`. A name on it, like `title` or `aria-label`, passes, since the agent then sees what it does.
 
 A link is an `<a>` with an `href`, a component whose name ends in `Link`, an element with `role="link"`, or a component the `components` setting maps to `link`. What this page says about buttons holds for links too.
 
@@ -67,6 +75,7 @@ When another button this rule reports sits in the same HTML element, with only c
 - An icon component from another source whose name does not match `iconPattern`, like a local `<Trash2 />` or one from `require("lucide-react")`.
 - An `aria-labelledby` id that no element has, or an element with no text. The rule checks that the button points at a name, not that the name exists or what it says.
 - An `<a>` with no `href`, since it is not a link.
+- A clickable element other than a `<div>` or `<span>`, like an `<li>` or an `<a>` with no `href`, or one whose `onClick` only calls `stopPropagation()`, since that click does nothing on its own.
 
 ## Options
 
