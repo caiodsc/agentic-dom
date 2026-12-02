@@ -14,7 +14,7 @@ An agent reads a button by its name. A button that shows only an icon has none, 
 </button>
 ```
 
-A name that comes only from a prop fails too when the props type marks that prop optional and gives it no default, since a caller can leave it out:
+A name that comes only from a prop fails too when the props type marks that prop optional and gives it no default, in the parameter or in `defaultProps`, since a caller can leave it out:
 
 ```tsx
 function RemoveButton({ label }: { label?: string }) {
