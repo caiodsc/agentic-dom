@@ -170,7 +170,7 @@ We asked two AI agents (Claude Haiku and Claude Sonnet) to do simple jobs in a s
 | # | Rule | What it flags | Recommended |
 |---|---|---|---|
 | 1 | [label-prop-linked](docs/rules/label-prop-linked.md) | A component shows its `label` prop but never links it to its control | error |
-| 2 | [icon-button-has-name](docs/rules/icon-button-has-name.md) | A button that shows only an icon and has no name | error |
+| 2 | [icon-button-has-name](docs/rules/icon-button-has-name.md) | A button or link that shows only an icon and has no name | error |
 | 3 | [empty-button-has-name](docs/rules/empty-button-has-name.md) | A button that shows no text and has no name, like a switch with only its knob | error |
 | 4 | [checkbox-has-name](docs/rules/checkbox-has-name.md) | A checkbox that has no name | error |
 | 5 | [disabled-has-reason](docs/rules/disabled-has-reason.md) | A button or text field can be disabled without saying why | warn |

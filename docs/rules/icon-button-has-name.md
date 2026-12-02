@@ -1,10 +1,10 @@
 # icon-button-has-name
 
-Flags a button that shows only an icon and has no name.
+Flags a button or a link that shows only an icon and has no name.
 
 ## Why
 
-An agent reads a button by its name. A button that shows only an icon has none, so the agent sees an unnamed button and cannot tell whether it closes, deletes or edits. A name says what the button does.
+An agent reads a button by its name. A button that shows only an icon has none, so the agent sees an unnamed button and cannot tell whether it closes, deletes or edits. A name says what the button does. A link that shows only an icon has the same problem, so the agent cannot tell where it goes.
 
 ## Fails
 
@@ -13,6 +13,14 @@ An agent reads a button by its name. A button that shows only an icon has none, 
   <TrashIcon />
 </button>
 ```
+
+```jsx
+<a href="/settings">
+  <SettingsIcon />
+</a>
+```
+
+A link is an `<a>` with an `href`, a component whose name ends in `Link`, an element with `role="link"`, or a component the `components` setting maps to `link`. What this page says about buttons holds for links too.
 
 A name that comes only from a prop fails too when the props type marks that prop optional and gives it no default, in the parameter or in `defaultProps`, since a caller can leave it out:
 
@@ -58,7 +66,7 @@ When another button this rule reports sits in the same HTML element, with only c
 - Code the rule can't follow, like a spread (`{...props}`) on the button outside a tooltip that shows text, even with attributes after it, a child written as any other expression (`{label}`, `{icon || <CloseIcon />}`), more than one `a ? b : c` whose branches mix icons and text, an icon inside another element (`<span><CloseIcon /></span>`), an icon passed as a prop (`<IconButton icon={<CloseIcon />} />`), a button with no children, or a name from a prop whose type comes from another file, from a helper like `Partial<Props>` or from `A & B`, or that is read as `props.label`.
 - An icon component from another source whose name does not match `iconPattern`, like a local `<Trash2 />` or one from `require("lucide-react")`.
 - An `aria-labelledby` id that no element has, or an element with no text. The rule checks that the button points at a name, not that the name exists or what it says.
-- Links that show only an icon.
+- An `<a>` with no `href`, since it is not a link.
 
 ## Options
 
