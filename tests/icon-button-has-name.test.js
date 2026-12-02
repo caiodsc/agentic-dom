@@ -2,7 +2,12 @@ import { ruleTester } from "./setup.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Linter } from "eslint";
+import parser from "@typescript-eslint/parser";
 import rule from "../lib/rules/icon-button-has-name.js";
+
+const ts = { parser };
+const close = (name, attr = "aria-label") => `<button ${attr}={${name}}><CloseIcon /></button>`;
+const optional = [{ messageId: "nameFromOptionalProp" }];
 
 test("empty iconPattern is rejected", () => {
   const config = { plugins: { a: { rules: { r: rule } } }, rules: { "a/r": ["error", { iconPattern: "" }] } };
@@ -12,6 +17,21 @@ test("empty iconPattern is rejected", () => {
 ruleTester.run("icon-button-has-name", rule, {
   valid: [
     `<button aria-label="Close"><CloseIcon /></button>`,
+    { name: "name from an optional prop with a default", code: `function A({ label = "Close" }: { label?: string }) { return ${close("label")}; }`, languageOptions: ts },
+    { name: "name from a required prop", code: `function A({ label }: { label: string }) { return ${close("label")}; }`, languageOptions: ts },
+    { name: "name from an untyped prop", code: `function A({ label }) { return ${close("label")}; }` },
+    { name: "name from a local", code: `function A() { const label = t("close"); return ${close("label")}; }` },
+    { name: "name from a member of props", code: `function A(props: { label?: string }) { return ${close("props.label")}; }`, languageOptions: ts },
+    { name: "name from an optional prop beside a fixed name", code: `function A({ label }: { label?: string }) { return <button aria-label={label} title="Close"><CloseIcon /></button>; }`, languageOptions: ts },
+    { name: "name from an optional prop on a button with text", code: `function A({ label }: { label?: string }) { return <button aria-label={label}>Close</button>; }`, languageOptions: ts },
+    { name: "optional prop in a nested pattern", code: `function A({ a: { label } }: { a: { label?: string } }) { return ${close("label")}; }`, languageOptions: ts },
+    { name: "optional prop in a second parameter", code: `function A(x, { label }: { label?: string }) { return ${close("label")}; }`, languageOptions: ts },
+    { name: "props type from another file", code: `import type { P } from "./p";\nfunction A({ label }: P) { return ${close("label")}; }`, languageOptions: ts },
+    { name: "props type the rule can't read", code: `type P = { label?: string } & Q;\nconst A = ({ label }: Partial<P>) => ${close("label")};\nconst B = ({ label }: Types.P) => ${close("label")};\nconst C = ({ label }: P) => ${close("label")};`, languageOptions: ts },
+    { name: "component type that is not FC", code: `const A: Memo<{ label?: string }> = ({ label }) => ${close("label")};\nconst B: React.FC = ({ label }) => ${close("label")};\nconst C = ({ label }) => ${close("label")};`, languageOptions: ts },
+    { name: "optional member that is not the prop", code: `interface P { label: string; other?: string; run?(): void }\nfunction A({ label }: P) { return ${close("label")}; }`, languageOptions: ts },
+    { name: "optional prop with a default in defaultProps", code: `function A({ label }: { label?: string }) { return ${close("label")}; }\nA.defaultProps = { label: "Close" };\nconst B = ({ label }: { label?: string }) => ${close("label")};\nB.defaultProps = { label: "Close" };`, languageOptions: ts },
+    { name: "aria-label with no value", code: `<button aria-label><CloseIcon /></button>` },
     `<button aria-labelledby="close-text"><CloseIcon /></button>`,
     { name: "title on the button", code: `<button title="Close"><CloseIcon /></button>` },
     `<button><CloseIcon /> Close</button>`,
@@ -55,6 +75,11 @@ ruleTester.run("icon-button-has-name", rule, {
   ],
   invalid: [
     { code: `<button><CloseIcon /></button>`, errors: [{ messageId: "noName" }] },
+    { name: "name from an optional prop with no default", code: `function A({ label }: { label?: string }) { return ${close("label")}; }`, languageOptions: ts, errors: optional },
+    { name: "name from an optional prop of a type alias", code: `type P = { label?: string };\nfunction A({ label }: P) { return ${close("label", "title")}; }`, languageOptions: ts, errors: optional },
+    { name: "name from an optional prop of an interface", code: `interface P { label?: string }\nconst A = ({ label }: P) => ${close("label", "aria-labelledby")};`, languageOptions: ts, errors: optional },
+    { name: "name from a renamed optional prop", code: `function A({ "label": name }: { "label"?: string }) { return ${close("name")}; }`, languageOptions: ts, errors: optional },
+    { name: "name from an optional prop of an FC type", code: `type Props = { label?: string };\nconst A: React.FC<Props> = ({ label }) => ${close("label")};\nconst B: FunctionComponent<{ label?: string }> = ({ label }) => ${close("label")};`, languageOptions: ts, errors: [...optional, ...optional] },
     { code: `<Button onClick={remove}><TrashIcon size={16} /></Button>`, errors: [{ messageId: "noName" }] },
     { code: `<button><IconTrash /></button>`, errors: [{ messageId: "noName" }] },
     { name: "avatar only", code: `<button><Avatar><AvatarImage src={src} /><AvatarFallback>{initial}</AvatarFallback></Avatar></button>`, errors: [{ messageId: "noName" }] },
