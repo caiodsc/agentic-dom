@@ -14,6 +14,20 @@ An agent reads a button by its name. A button that shows only an icon has none, 
 </button>
 ```
 
+A name that comes only from a prop fails too when the props type marks that prop optional and gives it no default, since a caller can leave it out:
+
+```tsx
+function RemoveButton({ label }: { label?: string }) {
+  return (
+    <button onClick={remove} aria-label={label}>
+      <TrashIcon />
+    </button>
+  );
+}
+```
+
+This has its own message, which asks for a default or a required prop. The rule reads the type on the props parameter, or the `FC` or `FunctionComponent` type of the component, written inline or as a `type` or `interface` in the same file. It does not see the callers, so it reports the component even when every caller passes the prop.
+
 ## Passes
 
 ```jsx
@@ -41,7 +55,7 @@ When another button this rule reports sits in the same HTML element, with only c
 
 ## Not reported
 
-- Code the rule can't follow, like a spread (`{...props}`) on the button outside a tooltip that shows text, even with attributes after it, a child written as any other expression (`{label}`, `{icon || <CloseIcon />}`), more than one `a ? b : c` whose branches mix icons and text, an icon inside another element (`<span><CloseIcon /></span>`), an icon passed as a prop (`<IconButton icon={<CloseIcon />} />`) or a button with no children.
+- Code the rule can't follow, like a spread (`{...props}`) on the button outside a tooltip that shows text, even with attributes after it, a child written as any other expression (`{label}`, `{icon || <CloseIcon />}`), more than one `a ? b : c` whose branches mix icons and text, an icon inside another element (`<span><CloseIcon /></span>`), an icon passed as a prop (`<IconButton icon={<CloseIcon />} />`), a button with no children, or a name from a prop whose type comes from another file, from a helper like `Partial<Props>` or from `A & B`, or that is read as `props.label`.
 - An icon component from another source whose name does not match `iconPattern`, like a local `<Trash2 />` or one from `require("lucide-react")`.
 - An `aria-labelledby` id that no element has, or an element with no text. The rule checks that the button points at a name, not that the name exists or what it says.
 - Links that show only an icon.
