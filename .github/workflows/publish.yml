@@ -1,4 +1,4 @@
-# npm trusted publishing for this package names this file. Renaming it needs the same change in the package settings on npmjs.com.
+# The trusted publisher in the npm package settings must name this file, so a rename needs the same change there.
 name: Publish
 
 on:
