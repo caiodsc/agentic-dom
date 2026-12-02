@@ -30,6 +30,7 @@ ruleTester.run("icon-button-has-name", rule, {
     { name: "props type the rule can't read", code: `type P = { label?: string } & Q;\nconst A = ({ label }: Partial<P>) => ${close("label")};\nconst B = ({ label }: Types.P) => ${close("label")};\nconst C = ({ label }: P) => ${close("label")};`, languageOptions: ts },
     { name: "component type that is not FC", code: `const A: Memo<{ label?: string }> = ({ label }) => ${close("label")};\nconst B: React.FC = ({ label }) => ${close("label")};\nconst C = ({ label }) => ${close("label")};`, languageOptions: ts },
     { name: "optional member that is not the prop", code: `interface P { label: string; other?: string; run?(): void }\nfunction A({ label }: P) { return ${close("label")}; }`, languageOptions: ts },
+    { name: "aria-label with no value", code: `<button aria-label><CloseIcon /></button>` },
     `<button aria-labelledby="close-text"><CloseIcon /></button>`,
     { name: "title on the button", code: `<button title="Close"><CloseIcon /></button>` },
     `<button><CloseIcon /> Close</button>`,
